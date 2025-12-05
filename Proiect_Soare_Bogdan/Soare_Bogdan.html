@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiect Informatica Aplicata</title>
+    <link rel="stylesheet" href="stil.css">
+    
+    <script>
+        let slideIndex = 1;
+        function plusSlides(n) { showSlides(slideIndex += n); }
+        function currentSlide(n) { showSlides(slideIndex = n); }
+
+        function showSlides(n) {
+          let i;
+          let slides = document.getElementsByClassName("mySlides");
+          let dots = document.getElementsByClassName("dot");
+          if (n > slides.length) {slideIndex = 1}    
+          if (n < 1) {slideIndex = slides.length}
+          for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+          }
+          for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+          }
+          slides[slideIndex-1].style.display = "block";  
+          dots[slideIndex-1].className += " active";
+        }
+        
+        window.onload = function() { showSlides(slideIndex); };
+    </script>
+</head>
+<body>
+
+    <div class="antet">
+        <h1>PROIECT INFORMATICĂ APLICATĂ</h1>
+        <h2>SOARE BOGDAN</h2>
+        <p>Adresa: Augustin Presecan | Telefon: 0742227173 | <a href="mailto:bogdan.soarefarc77@gmail.com">bogdan.soarefarc77@gmail.com</a></p>
+    </div>
+    
+    <main>
+        
+        <section class="continut-distinct">
+            <h2>Date Personale și Specificații Tehnice</h2>
+
+            <h3>Specificații tehnice PC</h3>
+            <table>
+                <tr><th>Componenta</th><th>Producător</th><th>Parametri</th></tr>
+                <tr><td>Procesor</td><td>Intel</td><td>Core i5-9400</td></tr>
+                <tr><td>Memorie RAM</td><td>Kingston</td><td>16 GB</td></tr>
+                <tr><td>Placă Video</td><td>NVIDIA</td><td>GeForce RTX 2060</td></tr>
+                <tr><td>Stocare (SSD)</td><td>Samsung</td><td>500 GB</td></tr>
+                <tr><td>Stocare (HDD)</td><td>Seagate</td><td>2 TB</td></tr>
+            </table>
+
+            <h3>Structura rețelei</h3>
+            <img src="diagrama_retea.png" alt="Diagrama Rețea" class="imagine-retea"> 
+
+            <h3>Conexiunea la rețea</h3>
+            <ol>
+                <li>Adresa MAC: D0-37-45-A0-6F-73</li>
+                <li>Adresa IP: 192.168.1.130</li>
+                <li>Debit download: 261.35 Mbps</li>
+                <li>Debit upload: 320.61 Mbps</li>
+            </ol>
+        </section>
+
+        <section class="continut-distinct">
+            <h2>Monitorizare resurse (Slideshow)</h2>
+            <div class="slideshow-container">
+
+                <div class="mySlides fade">
+                    <img src="resursa_1.png" alt="Monitorizare CPU" style="width:100%">
+                    <div class="text">Utilizare CPU și Memorie RAM</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <img src="resursa_2.png" alt="Monitorizare Disc/Retea" style="width:100%">
+                    <div class="text">Utilizare Disc și Rețea</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <img src="resursa_3.png" alt="Monitorizare Procese" style="width:100%">
+                    <div class="text">Procese și Servicii Active</div>
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <br>
+            <div style="text-align:center">
+                <span class="dot" onclick="currentSlide(1)"></span> 
+                <span class="dot" onclick="currentSlide(2)"></span> 
+                <span class="dot" onclick="currentSlide(3)"></span> 
+            </div>
+        </section>
+        
+    </main>
+
+</body>
+</html>
